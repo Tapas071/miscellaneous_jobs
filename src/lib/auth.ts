@@ -1,5 +1,5 @@
 import { betterAuth } from "better-auth";
-import { openAPI } from "better-auth/plugins";
+import { bearer, jwt, openAPI } from "better-auth/plugins";
 import { drizzleAdapter } from "@better-auth/drizzle-adapter";
 import { db } from "@/lib/db";
 import * as schema from "@/lib/db/schema";
@@ -34,10 +34,23 @@ export const auth = betterAuth({
       session: schema.sessions,
       account: schema.accounts,
       verification: schema.verifications,
+      jwks: schema.jwks,
     },
   }),
   emailAndPassword: { enabled: true },
-  plugins: [openAPI()],
+  session: {
+    expiresIn: 60 * 60 * 24 * 30,
+    updateAge: 60 * 15,
+  },
+  plugins: [
+    bearer({ requireSignature: true }),
+    jwt({
+      jwt: {
+        expirationTime: "15m",
+      },
+    }),
+    openAPI(),
+  ],
   user: {
     additionalFields: {
       role: { type: "string", required: false, defaultValue: "user", input: false },

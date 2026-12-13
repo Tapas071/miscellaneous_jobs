@@ -39,6 +39,15 @@ Content-Type: application/json
 GET {{baseUrl}}/api/auth/get-session
 Accept: application/json
 
+### Bearer authorization (use the signed session token returned as set-auth-token)
+GET {{baseUrl}}/api/auth/get-session
+Authorization: Bearer replace-with-set-auth-token
+Accept: application/json
+
+### Access JWT (requires an authenticated session; expires after 15 minutes)
+GET {{baseUrl}}/api/auth/token
+Accept: application/json
+
 ### Sign out (clears the session cookie)
 POST {{baseUrl}}/api/auth/sign-out
 Origin: {{baseUrl}}

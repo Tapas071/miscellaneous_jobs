@@ -50,6 +50,7 @@ export async function saveDailyEntry(_previousState: unknown, formData: FormData
     });
 
   revalidatePath("/dashboard");
+  revalidatePath("/");
   return { success: true };
 }
 
@@ -60,5 +61,6 @@ export async function deleteDailyEntry(formData: FormData) {
 
   await db.delete(dailyEntries).where(and(eq(dailyEntries.id, id.data), eq(dailyEntries.userId, session.user.id)));
   revalidatePath("/dashboard");
+  revalidatePath("/");
   return { success: true };
 }

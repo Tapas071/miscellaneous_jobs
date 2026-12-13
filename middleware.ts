@@ -1,6 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 export function middleware(request: NextRequest) {
+  if (request.nextUrl.pathname === "/dashboard" || request.nextUrl.pathname.startsWith("/dashboard/")) {
+    return NextResponse.redirect(new URL("/", request.url));
+  }
+
   const hasSessionCookie = request.cookies.has("better-auth.session_token") ||
     request.cookies.has("__Secure-better-auth.session_token");
 
@@ -16,5 +20,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/admin/:path*"],
+  matcher: ["/", "/dashboard/:path*", "/admin/:path*"],
 };
