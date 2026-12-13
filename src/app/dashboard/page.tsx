@@ -3,8 +3,8 @@ import Link from "next/link";
 import { db } from "@/lib/db";
 import { dailyEntries } from "@/lib/db/schema";
 import { requireUser } from "@/lib/auth-session";
-import { DailyEntryForm } from "@/components/DailyEntryForm";
 import { MeditationHeatmap } from "@/components/MeditationHeatmap";
+import { DailyActivityModal } from "@/components/DailyActivityModal";
 
 function NavIcon({ name }: { name: "home" | "meditation" | "insights" | "history" | "goals" | "settings" }) {
   const paths = {
@@ -76,7 +76,7 @@ export default async function DashboardPage() {
     { label: "Insights", icon: "insights", href: "#progress" },
     { label: "History", icon: "history", href: "#history" },
     { label: "Goals", icon: "goals", href: "#goals" },
-    { label: "Settings", icon: "settings", href: "#settings" },
+    { label: "Settings", icon: "settings", href: "/settings" },
   ];
   return (
     <main className="dashboard-page">
@@ -102,7 +102,9 @@ export default async function DashboardPage() {
             <span className="sidebar-mark" aria-hidden="true" />
             Daymark
           </Link>
-          <div className="flex items-center gap-2"><span className="user-avatar">{session.user.name.slice(0, 1).toUpperCase()}</span></div>
+          <Link href="/settings" className="flex items-center gap-2" aria-label="Open settings">
+            {session.user.image ? <img src={session.user.image} alt="" className="user-avatar-image" /> : <span className="user-avatar">{session.user.name.slice(0, 1).toUpperCase()}</span>}
+          </Link>
         </header>
 
         <div className="dashboard-content">
@@ -118,6 +120,9 @@ export default async function DashboardPage() {
               <span className="hero-mountain hero-mountain-two" />
               <span className="hero-meditator">🧘🏻</span>
             </div>
+            <Link href="/settings" className="hero-profile-link" aria-label="Open settings">
+              {session.user.image ? <img src={session.user.image} alt="" /> : <span>{session.user.name.slice(0, 1).toUpperCase()}</span>}
+            </Link>
           </section>
 
           <section className="dashboard-stats">
@@ -183,7 +188,10 @@ export default async function DashboardPage() {
                 <div className="dashboard-card-heading">
                   <div className="flex items-center gap-3"><span className="dashboard-card-icon"><NavIcon name="history" /></span><div><h2>Daily reflection</h2><p>How was your day?</p></div></div>
                 </div>
-                <div className="mt-4"><DailyEntryForm today={today} initialEntry={todayEntry} /></div>
+                <div className="mt-5 flex flex-col items-start gap-3">
+                  <p className="text-sm leading-6 text-slate-500">Log meditation, sleep, tasks, water, and notes for today.</p>
+                  <DailyActivityModal today={today} initialEntry={todayEntry} />
+                </div>
               </section>
 
               {entries.length > 0 && (
