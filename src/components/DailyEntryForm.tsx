@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { saveDailyEntry } from "@/app/actions/daily-entry";
 
 const initialState: { success?: boolean; error?: string } = {};
@@ -18,11 +18,16 @@ type InitialEntry = {
 export function DailyEntryForm({
   today,
   initialEntry,
+  onSaved,
 }: {
   today: string;
   initialEntry?: InitialEntry;
+  onSaved?: () => void;
 }) {
   const [state, action, pending] = useActionState(saveDailyEntry, initialState);
+  useEffect(() => {
+    if (state.success) onSaved?.();
+  }, [state.success, onSaved]);
   return (
     <form action={action} className="grid gap-5 sm:grid-cols-2">
       <label className="field-label">Date<input className="form-input mt-2" name="entryDate" type="date" defaultValue={initialEntry?.entryDate ?? today} required /></label>

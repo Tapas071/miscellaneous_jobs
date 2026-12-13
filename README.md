@@ -27,6 +27,12 @@ See [ACTION_PLAN.md](ACTION_PLAN.md) for deployment steps, security boundaries, 
 - The JWT is short-lived (15 minutes). The 30-day session is the refresh lifetime and can be revoked through Better Auth sign-out/session endpoints.
 - Header authentication: Better Auth bearer support accepts `Authorization: Bearer <signed-session-token>` on API requests. Use the `set-auth-token` response header from sign-in/sign-up to test or consume bearer authentication. Do not send the 15-minute JWT as a bearer session token unless a JWT-verifying API is configured to verify it.
 
+## Daily news email
+
+The dashboard includes an **Email today's top 10** button. It calls `POST /api/news/daily-mail`, uses the signed-in user's email, fetches recent Google News RSS stories, summarizes the top 10 with Gemini, and sends the HTML digest through Resend.
+
+Configure `GEMINI_API_KEY`, `RESEND_API_KEY`, and optionally `NEWS_EMAIL_FROM` and `NEWS_EMAIL_TO` in the environment. `NEWS_EMAIL_FROM` must use a sender identity/domain verified by Resend. `NEWS_EMAIL_TO` overrides the signed-in user's address. Resend's test sender can only send to restricted test addresses.
+
 ## Meditation tracking
 
 The dashboard logs meditation minutes as part of each user's daily check-in. It shows the current streak, active meditation days over the last 365 days, a 365-day activity heatmap, and the latest check-ins. Editing today's date updates the existing entry.

@@ -1,0 +1,1 @@
+ALTER TABLE "gym_entry" ADD COLUMN "workout_type" text DEFAULT 'Other' NOT NULL;
