@@ -1,15 +1,17 @@
 import { desc, eq, gte, and } from "drizzle-orm";
 import Link from "next/link";
 import { db } from "@/lib/db";
-import { dailyEntries } from "@/lib/db/schema";
+import { dailyEntries, gymEntries } from "@/lib/db/schema";
 import { requireUser } from "@/lib/auth-session";
 import { MeditationHeatmap } from "@/components/MeditationHeatmap";
 import { DailyActivityModal } from "@/components/DailyActivityModal";
+import { GymHeatmap } from "@/components/GymHeatmap";
 
-function NavIcon({ name }: { name: "home" | "meditation" | "insights" | "history" | "goals" | "settings" }) {
+function NavIcon({ name }: { name: "home" | "meditation" | "gym" | "insights" | "history" | "goals" | "settings" }) {
   const paths = {
     home: "M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M9.5 19.5v-6h5v6",
     meditation: "M12 22c4-2 6-5.5 6-9.5S14.5 5 12 2C9.5 5 6 8.5 6 12.5S8 20 12 22ZM12 22c0-4-1-7-4-9M12 22c0-4 1-7 4-9",
+    gym: "M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12",
     insights: "M4 20V10M10 20V4M16 20v-7M22 20H2",
     history: "M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2",
     goals: "M12 22a10 10 0 1 0-10-10 10 10 0 0 0 10 10ZM12 18a6 6 0 1 0-6-6 6 6 0 0 0 6 6ZM12 14a2 2 0 1 0-2-2 2 2 0 0 0 2 2Z",
@@ -29,7 +31,7 @@ export default async function DashboardPage() {
   heatmapStart.setUTCDate(heatmapStart.getUTCDate() - 364);
   const heatmapStartDate = heatmapStart.toISOString().slice(0, 10);
 
-  const [entries, meditationEntries, todayEntries] = await Promise.all([
+  const [entries, meditationEntries, todayEntries, gymEntriesData] = await Promise.all([
     db.select().from(dailyEntries).where(eq(dailyEntries.userId, session.user.id)).orderBy(desc(dailyEntries.entryDate)).limit(14),
     db.select({
       entryDate: dailyEntries.entryDate,
@@ -41,6 +43,10 @@ export default async function DashboardPage() {
     db.select().from(dailyEntries).where(and(
       eq(dailyEntries.userId, session.user.id),
       eq(dailyEntries.entryDate, today),
+    )),
+    db.select({ entryDate: gymEntries.entryDate }).from(gymEntries).where(and(
+      eq(gymEntries.userId, session.user.id),
+      gte(gymEntries.entryDate, heatmapStartDate),
     )),
   ]);
 
@@ -70,9 +76,10 @@ export default async function DashboardPage() {
   const weeklyGoal = 7;
   const weeklyMeditationDays = weekDays.filter((day) => day.minutes > 0).length;
   const goalProgress = Math.min(100, Math.round((weeklyMeditationDays / weeklyGoal) * 100));
-  const navItems: Array<{ label: string; icon: "home" | "meditation" | "insights" | "history" | "goals" | "settings"; href: string }> = [
+  const navItems: Array<{ label: string; icon: "home" | "meditation" | "gym" | "insights" | "history" | "goals" | "settings"; href: string }> = [
     { label: "Home", icon: "home", href: "#" },
     { label: "Meditation", icon: "meditation", href: "#meditation" },
+    { label: "Gym", icon: "gym", href: "/gym" },
     { label: "Insights", icon: "insights", href: "#progress" },
     { label: "History", icon: "history", href: "#history" },
     { label: "Goals", icon: "goals", href: "#goals" },
@@ -151,6 +158,17 @@ export default async function DashboardPage() {
                   <span className="heatmap-range">Last 365 days⌄</span>
                 </div>
                 <MeditationHeatmap entries={meditationEntries} today={today} />
+              </section>
+
+              <section id="gym" className="dashboard-card heatmap-card">
+                <div className="dashboard-card-heading">
+                  <div className="flex items-center gap-3">
+                    <span className="dashboard-card-icon"><NavIcon name="gym" /></span>
+                    <div><h2>Gym activity</h2><p>Did you hit the gym today?</p></div>
+                  </div>
+                  <Link href="/gym" className="heatmap-range">View details</Link>
+                </div>
+                <GymHeatmap entries={gymEntriesData} today={today} />
               </section>
 
               <section className="dashboard-grid">

@@ -15,6 +15,13 @@
       "when": 1797165900842,
       "tag": "0001_first_mercury",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797172455755,
+      "tag": "0002_mixed_scarlet_witch",
+      "breakpoints": true
     }
   ]
 }

@@ -48,8 +48,8 @@ export function MeditationHeatmap({
   ];
 
   return (
-    <div className="overflow-x-auto pb-2">
-      <div className="min-w-[760px]">
+    <div className="heatmap-scroll pb-2">
+      <div className="heatmap-canvas">
         <div className="mb-3 flex items-center justify-between">
           <p className="text-sm font-medium text-slate-700">Last 365 days</p>
           <div className="flex items-center gap-2 text-xs text-slate-500">
@@ -65,7 +65,7 @@ export function MeditationHeatmap({
           </div>
         </div>
         <div
-          className="grid grid-flow-col grid-rows-7 gap-1.5"
+          className="heatmap-grid grid grid-flow-col grid-rows-7 gap-1.5"
           style={{ gridTemplateColumns: `repeat(${Math.ceil(days.length / 7)}, 12px)` }}
           aria-label="Meditation activity heatmap"
         >

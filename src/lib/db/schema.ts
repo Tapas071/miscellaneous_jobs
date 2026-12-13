@@ -82,3 +82,14 @@ export const dailyEntries = pgTable(
   },
   (table) => [uniqueIndex("daily_entry_user_date_idx").on(table.userId, table.entryDate)],
 );
+
+export const gymEntries = pgTable("gym_entry", {
+  id: text("id").primaryKey(),
+  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  entryDate: date("entry_date").notNull(),
+  activity: text("activity").notNull(),
+  durationMinutes: integer("duration_minutes").notNull(),
+  notes: text("notes"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
