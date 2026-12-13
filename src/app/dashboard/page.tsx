@@ -6,6 +6,9 @@ import { requireUser } from "@/lib/auth-session";
 import { MeditationHeatmap } from "@/components/MeditationHeatmap";
 import { DailyActivityModal } from "@/components/DailyActivityModal";
 import { GymHeatmap } from "@/components/GymHeatmap";
+import { DailyNewsButton } from "@/components/DailyNewsButton";
+import { DailyLearningCard } from "@/components/DailyLearningCard";
+import { ensureDailyLearning } from "@/lib/daily-learning";
 
 function NavIcon({ name }: { name: "home" | "meditation" | "gym" | "insights" | "history" | "goals" | "settings" }) {
   const paths = {
@@ -30,6 +33,7 @@ export default async function DashboardPage() {
   const heatmapStart = new Date(`${today}T00:00:00Z`);
   heatmapStart.setUTCDate(heatmapStart.getUTCDate() - 364);
   const heatmapStartDate = heatmapStart.toISOString().slice(0, 10);
+  const dailyLearning = await ensureDailyLearning(session.user.id, today);
 
   const [entries, meditationEntries, todayEntries, gymEntriesData] = await Promise.all([
     db.select().from(dailyEntries).where(eq(dailyEntries.userId, session.user.id)).orderBy(desc(dailyEntries.entryDate)).limit(14),
@@ -120,6 +124,7 @@ export default async function DashboardPage() {
               <p className="eyebrow">YOUR PERSONAL SPACE</p>
               <h1>A little better,<br />every day. <span aria-hidden="true">🌿</span></h1>
               <p>Notice your patterns. Celebrate showing up.</p>
+              <p className="daily-motivation">“{dailyLearning.motivation}”</p>
             </div>
             <div className="hero-landscape" aria-hidden="true">
               <span className="hero-sun" />
@@ -202,6 +207,23 @@ export default async function DashboardPage() {
             </div>
 
             <aside className="dashboard-right-column">
+              <DailyLearningCard quizzes={dailyLearning.quizzes.map((quiz) => ({
+                id: quiz.id,
+                category: quiz.category,
+                questions: quiz.questions,
+                score: quiz.score,
+              }))} />
+
+              <section className="dashboard-card daily-news-card">
+                <div className="dashboard-card-heading">
+                  <div className="flex items-center gap-3">
+                    <span className="daily-news-icon" aria-hidden="true">✦</span>
+                    <div><h2>Tech & business briefing</h2><p>Top 10 stories, summarized by Gemini</p></div>
+                  </div>
+                </div>
+                <div className="mt-4"><DailyNewsButton /></div>
+              </section>
+
               <section id="history" className="dashboard-card reflection-card">
                 <div className="dashboard-card-heading">
                   <div className="flex items-center gap-3"><span className="dashboard-card-icon"><NavIcon name="history" /></span><div><h2>Daily reflection</h2><p>How was your day?</p></div></div>

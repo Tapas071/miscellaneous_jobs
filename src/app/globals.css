@@ -422,6 +422,214 @@ body {
   object-fit: cover;
 }
 
+.daily-news-card {
+  margin-bottom: 14px;
+  background: linear-gradient(135deg, #ffffff 0%, #f3fbf7 100%);
+}
+
+.daily-news-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 8px;
+  background: #e5f6ed;
+  color: #16825a;
+  font-size: 16px;
+}
+
+.daily-news-control {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.daily-news-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 9px;
+  background: #172033;
+  padding: 10px 13px;
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  transition: 160ms ease;
+}
+
+.daily-news-button:hover:not(:disabled) {
+  background: #16825a;
+  transform: translateY(-1px);
+}
+
+.daily-news-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.daily-news-message {
+  color: #16825a;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.daily-news-error {
+  color: #be123c;
+}
+
+.daily-motivation {
+  max-width: 520px;
+  margin-top: 9px !important;
+  color: #16825a !important;
+  font-size: 11px !important;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.daily-learning-card {
+  margin-bottom: 14px;
+  max-height: 470px;
+  overflow-y: auto;
+}
+
+.daily-learning-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 8px;
+  background: #eef2ff;
+  color: #6366f1;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.daily-learning-tabs {
+  display: flex;
+  gap: 4px;
+  border-radius: 8px;
+  background: #f1f5f3;
+  padding: 3px;
+}
+
+.daily-learning-tabs button {
+  border-radius: 6px;
+  padding: 5px 7px;
+  color: #94a3b8;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.daily-learning-tabs button.active {
+  background: white;
+  color: #16825a;
+  box-shadow: 0 2px 7px rgba(15, 23, 42, 0.08);
+}
+
+.daily-learning-empty {
+  margin-top: 18px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.daily-learning-form {
+  margin-top: 14px;
+}
+
+.daily-question {
+  border-top: 1px solid #edf1ef;
+  padding: 11px 0;
+}
+
+.daily-question legend {
+  padding-bottom: 7px;
+  color: #334155;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.daily-question-options {
+  display: grid;
+  gap: 5px;
+}
+
+.daily-question-options label {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  border: 1px solid #edf1ef;
+  border-radius: 7px;
+  padding: 7px;
+  color: #64748b;
+  font-size: 9px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.daily-question-options input {
+  margin-top: 1px;
+  accent-color: #16825a;
+}
+
+.daily-question-options label.option-correct {
+  border-color: #86d7b1;
+  background: #edf9f3;
+  color: #166534;
+}
+
+.daily-question-options label.option-wrong {
+  border-color: #fecdd3;
+  background: #fff1f2;
+  color: #be123c;
+}
+
+.daily-question-explanation {
+  margin-top: 6px;
+  color: #16825a;
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.daily-learning-actions {
+  display: flex;
+  gap: 7px;
+  margin-top: 4px;
+}
+
+.daily-learning-actions button {
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.daily-learning-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.daily-learning-check {
+  border: 1px solid #dfe7e3;
+  background: white;
+  color: #475569;
+}
+
+.daily-learning-save {
+  background: #172033;
+  color: white;
+}
+
+.daily-learning-result {
+  margin: 8px 0;
+  color: #16825a;
+  font-size: 10px;
+  font-weight: 800;
+}
+
 .heatmap-scroll {
   width: 100%;
   overflow: hidden;

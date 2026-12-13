@@ -2,6 +2,7 @@ import {
   boolean,
   date,
   integer,
+  jsonb,
   pgTable,
   text,
   timestamp,
@@ -93,3 +94,31 @@ export const gymEntries = pgTable("gym_entry", {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+export const dailyLearning = pgTable(
+  "daily_learning",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    entryDate: date("entry_date").notNull(),
+    category: text("category").notNull(),
+    questions: jsonb("questions").notNull(),
+    score: integer("score"),
+    answers: jsonb("answers"),
+    completedAt: timestamp("completed_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [uniqueIndex("daily_learning_user_date_category_idx").on(table.userId, table.entryDate, table.category)],
+);
+
+export const dailyMotivations = pgTable(
+  "daily_motivation",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    entryDate: date("entry_date").notNull(),
+    message: text("message").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [uniqueIndex("daily_motivation_user_date_idx").on(table.userId, table.entryDate)],
+);
