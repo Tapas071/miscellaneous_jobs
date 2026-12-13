@@ -16,6 +16,17 @@ export default async function GymPage() {
   const gymDates = new Set(entries.map((entry) => entry.entryDate));
   const todayEntries = entries.filter((entry) => entry.entryDate === today);
   const totalMinutes = entries.reduce((sum, entry) => sum + entry.durationMinutes, 0);
+  const workoutTypeCounts = new Map<string, { count: number; minutes: number }>();
+  entries.forEach((entry) => {
+    const type = entry.workoutType || "Other";
+    const current = workoutTypeCounts.get(type) ?? { count: 0, minutes: 0 };
+    workoutTypeCounts.set(type, { count: current.count + 1, minutes: current.minutes + entry.durationMinutes });
+  });
+  const commonWorkoutTypes = Array.from(workoutTypeCounts.entries())
+    .map(([type, stats]) => ({ type, ...stats }))
+    .sort((a, b) => b.count - a.count || b.minutes - a.minutes)
+    .slice(0, 6);
+  const maxWorkoutCount = commonWorkoutTypes[0]?.count ?? 1;
 
   return (
     <main className="settings-page">
@@ -41,13 +52,35 @@ export default async function GymPage() {
           <div className="settings-stack">
             <section className="settings-card">
               <div className="settings-card-heading"><h2>Gym consistency</h2><p>{gymDates.size} active gym days</p></div>
-              <div className="gym-summary-grid">
-                <div><strong>{todayEntries.length}</strong><span>Activities today</span></div>
-                <div><strong>{totalMinutes}</strong><span>Total minutes</span></div>
+              <div className="gym-consistency-card">
+                <div className="gym-consistency-ring">
+                  <span>{gymDates.size}</span>
+                  <small>active days</small>
+                </div>
+                <div className="gym-consistency-summary">
+                  <div><span>Today</span><strong>{todayEntries.length} activity</strong></div>
+                  <div><span>Total time</span><strong>{totalMinutes} min</strong></div>
+                  <div><span>Latest</span><strong>{entries[0]?.entryDate ? new Intl.DateTimeFormat("en", { month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(`${entries[0].entryDate}T00:00:00Z`)) : "None"}</strong></div>
+                </div>
               </div>
             </section>
             <section className="settings-card">
               <GymHeatmap entries={entries.map((entry) => ({ entryDate: entry.entryDate }))} today={today} />
+            </section>
+            <section className="settings-card">
+              <div className="settings-card-heading"><h2>Common workout types</h2><p>Based on all your recorded sessions.</p></div>
+              {commonWorkoutTypes.length === 0 ? (
+                <p className="gym-empty">Your workout patterns will appear here.</p>
+              ) : (
+                <div className="workout-type-list">
+                  {commonWorkoutTypes.map((item) => (
+                    <div key={item.type} className="workout-type-row">
+                      <div className="workout-type-label"><strong>{item.type}</strong><span>{item.count} session{item.count === 1 ? "" : "s"} · {item.minutes} min</span></div>
+                      <div className="workout-type-bar"><span style={{ width: `${Math.max(8, (item.count / maxWorkoutCount) * 100)}%` }} /></div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </section>
           </div>
         </div>
@@ -66,6 +99,7 @@ export default async function GymPage() {
                   </div>
                   <div className="gym-history-details">
                     <strong>{entry.activity}</strong>
+                    <span className="gym-workout-type">{entry.workoutType}</span>
                     {entry.notes && <p>{entry.notes}</p>}
                   </div>
                   <span className="gym-duration">{entry.durationMinutes} min</span>

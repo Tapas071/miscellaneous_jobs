@@ -9,6 +9,7 @@ import { requireUser } from "@/lib/auth-session";
 
 const gymSchema = z.object({
   entryDate: z.iso.date(),
+  workoutType: z.enum(["Strength", "Cardio", "Running", "Cycling", "Swimming", "Yoga", "Mobility", "Sports", "CrossFit", "Other"]),
   activity: z.string().trim().min(2).max(120),
   durationMinutes: z.coerce.number().int().min(1).max(1440),
   notes: z.string().trim().max(1000),
@@ -23,6 +24,7 @@ export async function saveGymEntry(_previousState: unknown, formData: FormData) 
     id: crypto.randomUUID(),
     userId: session.user.id,
     entryDate: input.data.entryDate,
+    workoutType: input.data.workoutType,
     activity: input.data.activity,
     durationMinutes: input.data.durationMinutes,
     notes: input.data.notes || null,

@@ -88,6 +88,7 @@ export const gymEntries = pgTable("gym_entry", {
   id: text("id").primaryKey(),
   userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
   entryDate: date("entry_date").notNull(),
+  workoutType: text("workout_type").notNull().default("Other"),
   activity: text("activity").notNull(),
   durationMinutes: integer("duration_minutes").notNull(),
   notes: text("notes"),

@@ -113,9 +113,12 @@ export default async function DashboardPage() {
             <span className="sidebar-mark" aria-hidden="true" />
             Daymark
           </Link>
-          <Link href="/settings" className="flex items-center gap-2" aria-label="Open settings">
-            {session.user.image ? <img src={session.user.image} alt="" className="user-avatar-image" /> : <span className="user-avatar">{session.user.name.slice(0, 1).toUpperCase()}</span>}
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link href="/settings" aria-label="Open settings" className="user-avatar">
+              {session.user.name.slice(0, 1).toUpperCase()}
+            </Link>
+            <DailyActivityModal today={today} initialEntry={todayEntry} />
+          </div>
         </header>
 
         <div className="dashboard-content">
@@ -131,6 +134,9 @@ export default async function DashboardPage() {
               <span className="hero-mountain hero-mountain-one" />
               <span className="hero-mountain hero-mountain-two" />
               <span className="hero-meditator">🧘🏻</span>
+            </div>
+            <div className="hero-activity-action">
+              <DailyActivityModal today={today} initialEntry={todayEntry} />
             </div>
             <Link href="/settings" className="hero-profile-link" aria-label="Open settings">
               {session.user.image ? <img src={session.user.image} alt="" /> : <span>{session.user.name.slice(0, 1).toUpperCase()}</span>}
@@ -230,7 +236,6 @@ export default async function DashboardPage() {
                 </div>
                 <div className="mt-5 flex flex-col items-start gap-3">
                   <p className="text-sm leading-6 text-slate-500">Log meditation, sleep, tasks, water, and notes for today.</p>
-                  <DailyActivityModal today={today} initialEntry={todayEntry} />
                 </div>
               </section>
 
